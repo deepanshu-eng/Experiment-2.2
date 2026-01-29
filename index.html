@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Product Filter</title>
+
+  <style>
+    body {
+      margin: 0;
+      padding: 40px;
+      font-family: Arial, sans-serif;
+      background: radial-gradient(circle at top, #ffffff, #f2f4f8);
+      color: #111;
+    }
+
+    h1 {
+      font-size: 48px;
+      margin-bottom: 30px;
+    }
+
+    .filter-bar {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      margin-bottom: 40px;
+      font-size: 20px;
+    }
+
+    select {
+      padding: 14px 18px;
+      font-size: 20px;
+      border-radius: 10px;
+      border: 1px solid #cbd5e1;
+      min-width: 260px;
+      cursor: pointer;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 30px;
+    }
+
+    .card {
+      background: #fff;
+      border-radius: 16px;
+      padding: 28px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.06);
+      transition: transform 0.2s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+    }
+
+    .title {
+      font-size: 30px;
+      margin-bottom: 10px;
+    }
+
+    .price {
+      font-size: 26px;
+      margin-bottom: 18px;
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 8px 18px;
+      border-radius: 999px;
+      font-size: 16px;
+      color: #fff;
+    }
+
+    .electronics {
+      background: #3b82f6;
+    }
+
+    .clothing {
+      background: #93c5fd;
+      color: #0f172a;
+    }
+
+    .hidden {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Product Filter</h1>
+
+  <div class="filter-bar">
+    <strong>Filter by:</strong>
+    <select id="filter">
+      <option value="all">All Products</option>
+      <option value="electronics">Electronics</option>
+      <option value="clothing">Clothing</option>
+    </select>
+  </div>
+
+  <div class="grid">
+    <div class="card" data-category="electronics">
+      <div class="title">Wireless Headphones</div>
+      <div class="price">$129.99</div>
+      <span class="tag electronics">electronics</span>
+    </div>
+
+    <div class="card" data-category="clothing">
+      <div class="title">Cotton T-Shirt</div>
+      <div class="price">$24.99</div>
+      <span class="tag clothing">clothing</span>
+    </div>
+
+    <div class="card" data-category="electronics">
+      <div class="title">Bluetooth Speaker</div>
+      <div class="price">$89.99</div>
+      <span class="tag electronics">electronics</span>
+    </div>
+
+    <div class="card" data-category="clothing">
+      <div class="title">Denim Jeans</div>
+      <div class="price">$59.99</div>
+      <span class="tag clothing">clothing</span>
+    </div>
+  </div>
+
+  <script>
+    const filter = document.getElementById("filter");
+    const cards = document.querySelectorAll(".card");
+
+    filter.addEventListener("change", () => {
+      const value = filter.value;
+
+      cards.forEach(card => {
+        const category = card.dataset.category;
+        const show = value === "all" || value === category;
+        card.classList.toggle("hidden", !show);
+      });
+    });
+  </script>
+
+</body>
+</html>
